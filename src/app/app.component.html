@@ -1,0 +1,43 @@
+<main>
+  <h1>Contact</h1>
+  @if (sentTo(); as name) {
+    <div class="ok" id="ok" role="status">
+      <p>Thanks, {{ name }}. This is a demo form, so nothing was sent.</p>
+      <button type="button" (click)="sentTo.set(null)">Write another</button>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label>
+        Name
+        <input formControlName="name" autocomplete="name" />
+        @if (error('name'); as message) {
+          <small>{{ message }}</small>
+        }
+      </label>
+      <label>
+        Email
+        <input formControlName="email" type="email" autocomplete="email" />
+        @if (error('email'); as message) {
+          <small>{{ message }}</small>
+        }
+      </label>
+      <label>
+        Topic
+        <select formControlName="topic">
+          @for (topic of topics; track topic) {
+            <option [value]="topic">{{ topic }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Message
+        <textarea formControlName="message" rows="5"></textarea>
+        <span class="count">{{ form.controls.message.value.length }} / {{ maxLength }}</span>
+        @if (error('message'); as message) {
+          <small>{{ message }}</small>
+        }
+      </label>
+      <button>Send</button>
+    </form>
+  }
+</main>
